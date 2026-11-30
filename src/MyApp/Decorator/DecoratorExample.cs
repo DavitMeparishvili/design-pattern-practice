@@ -8,7 +8,22 @@ public static class DecoratorExample
 {
     public static void Run()
     {
-        Console.WriteLine(
-            "[decorator] TODO: implement the Starbuzz Coffee demo — see Decorator/TASK.md.");
+        var darkroast = new DarkRoast(CoffeeSize.Venti);
+        LogCofee(darkroast);
+
+        var mocha = new Mocha(darkroast);
+        LogCofee(mocha);
+
+        var doubleMocha = new Mocha(mocha);
+        LogCofee(doubleMocha);
+
+        var productCofee = new Whip(doubleMocha);
+        LogCofee(productCofee);
+    }
+
+    private static void LogCofee(Beverage beverage)
+    {
+        Console.WriteLine($"Size : {beverage.Size}, Desc : {beverage.Description}, Cost {beverage.Cost()}");
     }
 }
+
