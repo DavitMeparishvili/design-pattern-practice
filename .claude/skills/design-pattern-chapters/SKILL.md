@@ -1,6 +1,6 @@
 ---
 name: design-pattern-chapters
-description: Use when the user asks for a Head First Design Patterns chapter task, the next design pattern exercise, chapter boilerplate in MyApp, or verification and a final result for a pattern chapter.
+description: Use when the user asks for a Head First Design Patterns chapter task, how or why a pattern in the chapter map works, the next design pattern exercise, chapter boilerplate in MyApp, or verification and a final result for a pattern chapter.
 ---
 
 # Design Pattern Chapters
@@ -8,15 +8,18 @@ description: Use when the user asks for a Head First Design Patterns chapter tas
 Run *Head First Design Patterns* chapter by chapter in this repo's `MyApp` app.
 Chapter 1 lives in `src/MyApp/Strategy/`; every chapter follows the same shape.
 
-**Core split:** a *task* request produces the concept, the task, and compiling
-boilerplate. The *solution* is written only on a final-result request.
+**Core split:** a *task* request produces the concept, a teaching walkthrough,
+the task, and compiling boilerplate. The *solution* is written only on a
+final-result request. Every chapter teaches the pattern before it tests it.
 
 ## Non-negotiables
 
 - Folder: `src/MyApp/<Pattern>/`, matching chapter 1 (`Strategy`, `Observer`,
   `Decorator`, ...). One `*Example.cs` exposes `static void Run()`.
 - Persist the task as `TASK.md` in the chapter folder; explain the concept in
-  chat too.
+  chat too. `TASK.md` must include both `## Why this pattern exists` (the
+  general problem it solves and when to use it) and `## How the pattern works`
+  (mechanics and a trace), not just a definition and a checklist.
 - Boilerplate compiles and runs: interfaces/records complete, bodies
   `throw new NotImplementedException("TODO: ...")`, demo prints a TODO line.
   Never leave the menu or `Run all` broken.
@@ -26,13 +29,15 @@ boilerplate. The *solution* is written only on a final-result request.
   `csharp-standards` for syntax.
 - After any edit: `dotnet format MyApp.slnx`, `dotnet build MyApp.slnx`
   (0 warnings), run the new option.
-- Never edit completed earlier chapters.
+- Never change completed chapter code. Adding or expanding teaching docs in a
+  completed chapter folder is allowed when asked.
 
 ## Request routing
 
 | User says | Do |
 |---|---|
-| "chapter N", "give me task", "next pattern" | Task workflow: concept + `TASK.md` + boilerplate + menu. No algorithm bodies. |
+| "chapter N", "give me task", "next pattern" | Task workflow: concept + teaching walkthrough + `TASK.md` + boilerplate + menu. No algorithm bodies. |
+| "explain pattern X", "teach me X", "add explanation to ch N" | Add or expand `## How the pattern works` in that chapter's `TASK.md`; walk through the mechanics in chat. Do not change code or deliverables. |
 | "verify ch N", "review my ch N" | Read, check, run, report; fix only if asked. |
 | "add final result", "solve ch N" | Implement the full chapter in the existing folder, verify, show output. |
 
@@ -41,10 +46,12 @@ If the request is ambiguous, ask one short question.
 ## Task workflow
 
 1. Look up the chapter in the map; choose the folder.
-2. Create `TASK.md`: scenario, naive design and why it breaks, principles,
-   pattern definition + structure, C# lens (BCL equivalent, modern idioms,
-   pitfalls), deliverables, constraints, acceptance checklist, stretch,
-   warm-up questions.
+2. Create `TASK.md`: scenario, naive design and why it breaks, **why this
+   pattern exists** (problem it solves, what it buys, when to use it),
+   principles, pattern definition + structure, **how the pattern works**
+   (teaching rules below), C# lens (BCL equivalent, modern idioms, pitfalls),
+   deliverables, constraints, acceptance checklist, stretch, warm-up
+   questions.
 3. Generate boilerplate:
    - contracts file: interfaces, records, immutable data types fully defined;
    - context skeleton: methods throw `NotImplementedException` with a TODO;
@@ -52,7 +59,8 @@ If the request is ambiguous, ask one short question.
    - `<Pattern>Example.cs`: `Run()` prints `"[<pattern>] TODO: ..."`.
 4. Wire the menu (option, `using`, `RunAll`).
 5. Verify with format/build/run; report the actual result.
-6. In chat: problem -> failed naive fix -> principles -> pattern -> C# lens,
+6. In chat: problem -> failed naive fix -> why the pattern exists ->
+   principles -> pattern -> a traced walkthrough of how it works -> C# lens,
    then the task summary and acceptance checklist. Point to `TASK.md`.
 
 ## Verification workflow
@@ -99,8 +107,19 @@ Status: todo
 
 ## Scenario
 ## The naive design and why it breaks
+## Why this pattern exists
+### Problem it solves
+### What it buys
+### When to reach for it
+### When not to
 ## Principles
 ## Pattern
+## How the pattern works
+### Mental model
+### Roles in this chapter
+### Mechanics, step by step
+### Worked miniature example (different domain)
+### Trace of one call
 ## C# lens
 ## Deliverables
 ## Constraints
@@ -109,6 +128,48 @@ Status: todo
 ## Stretch
 ## Warm-up questions
 ```
+
+## Why-pattern rules
+
+The reason section explains why the pattern deserves to exist at all, apart
+from this chapter's story.
+
+- **Problem class, not scenario:** name the general recurring problem the
+  pattern addresses (for example "optional, combinable responsibilities on one
+  object"), then connect it to the chapter scenario. Do not merely restate the
+  scenario.
+- **What it buys:** the capabilities the naive designs lack - runtime
+  composition, loose coupling, interchangeability, isolation, Open/Closed.
+- **When to reach for it:** 3-5 concrete triggers a reader can recognize in
+  their own code.
+- **When not to:** the observable cost (extra types, indirection, debugging,
+  hidden type identity) and the simpler alternatives (direct call, delegate,
+  config object, plain event).
+- Keep it short: roughly 10-20 lines total; the walkthrough carries the
+  mechanics.
+
+## Teaching section rules
+
+The learner is practising each pattern for themselves. The section exists to
+build understanding, not just to act as a checkpoint.
+
+- **Mental model:** one or two sentences they can repeat from memory.
+- **Roles table:** every pattern role mapped to the exact type name used in
+  this chapter (`Component` -> `Beverage`, `ConcreteDecorator` -> `Mocha`).
+- **Mechanics:** numbered steps for construction, delegation or notification,
+  state flow, and what the client sees.
+- **Diagram:** a small ASCII flow showing calls going in and results coming
+  back; placing it inside the trace section is fine.
+- **Miniature example:** a complete, short example (roughly 10-30 lines) in a
+  *different* domain that demonstrates the mechanism. It must not implement
+  the chapter's own deliverables; that is the exercise.
+- **Trace:** one concrete call or notification annotated layer by layer, with
+  the actual values at each hop.
+- **Why it works and how it fails:** a few bullets connecting mechanics to the
+  principles, plus failure modes (type checks, leaks, deep stacks, shared
+  state).
+- No console output in example code, no preview features, and no full solution
+  to the chapter scenario.
 
 ## Boilerplate rules
 
@@ -124,8 +185,17 @@ Status: todo
 ## Red flags
 
 - You wrote an algorithm body while the user asked for a task.
+- `TASK.md` has no `## Why this pattern exists` section, or it only repeats the
+  scenario instead of naming the general problem.
+- `TASK.md` has no `## How the pattern works` section, or it only restates the
+  definition.
+- The teaching example reproduces the chapter scenario, giving away the
+  solution.
+- The explanation says what the pattern is but never traces a call or
+  notification.
+- A teaching request changed chapter code.
 - `Run()` still throws, so `Run all` crashes.
 - New menu option missing from `RunAll` or from the `using` list.
 - Domain classes call `Console.WriteLine`.
 - Build has warnings, or `dotnet format` was skipped.
-- A previous chapter folder changed.
+- A completed chapter's code changed.

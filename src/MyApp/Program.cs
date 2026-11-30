@@ -1,3 +1,4 @@
+using MyApp.Decorator;
 using MyApp.Examples;
 using MyApp.Observer;
 using MyApp.Strategy;
@@ -11,6 +12,7 @@ using MyApp.Strategy;
     ("5", "String exercises", StringExercises.Run),
     ("6", "Strategy pattern (ch. 1)", StrategyExample.Run),
     ("7", "Observer pattern (ch. 2)", ObserverExample.Run),
+    ("8", "Decorator pattern (ch. 3)", DecoratorExample.Run),
     ("0", "Run all", RunAll),
 ];
 
@@ -57,4 +59,5 @@ static void RunAll()
     RunGroup("String exercises", StringExercises.Run);
     RunGroup("Strategy pattern (ch. 1)", StrategyExample.Run);
     RunGroup("Observer pattern (ch. 2)", ObserverExample.Run);
+    RunGroup("Decorator pattern (ch. 3)", DecoratorExample.Run);
 }
