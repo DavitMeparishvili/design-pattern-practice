@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+
+# IDE / tooling
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Test output
+TestResults/
+*.trx
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Agent scratch
+.superpowers/
